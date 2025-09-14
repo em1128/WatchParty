@@ -1,0 +1,21 @@
+{
+  "manifest_version": 3,
+  "name": "Laftel Party (Sync Only)",
+  "version": "0.1.1",
+  "description": "라프텔 같이보기(재생 동기화/채팅) 미디어 전송 없음",
+  "permissions": ["sidePanel", "tabs", "storage", "scripting", "activeTab"],
+  "host_permissions": [
+    "*://*.laftel.net/*",
+    "http://localhost:5050/*"
+  ],
+  "background": { "service_worker": "dist/bg.js" },
+  "action": { "default_title": "Laftel Party" },
+  "side_panel": { "default_path": "public/sidepanel.html" },
+  "content_scripts": [
+    {
+      "matches": ["*://*.laftel.net/*"],
+      "js": ["dist/laftelAdapter.js", "dist/content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}

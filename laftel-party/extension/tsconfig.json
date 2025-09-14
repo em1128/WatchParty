@@ -1,0 +1,12 @@
+{
+  "compilerOptions": {
+    "target": "ES2020",
+    "module": "ESNext",        // 모듈 소스라도 export 안 쓰면 문제 없음
+    "moduleResolution": "Node",
+    "outDir": "dist",
+    "strict": true,
+    "skipLibCheck": true,
+    "types": ["chrome"]        // chrome 전역 타입
+  },
+  "include": ["src"]
+}

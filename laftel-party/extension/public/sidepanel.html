@@ -1,0 +1,37 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Laftel Party – Chat</title>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 10px; }
+    #status { font-size: 12px; color: #666; }
+    #chat { border:1px solid #ccc; height: 320px; overflow:auto; padding:8px; }
+    input, button { margin: 4px 2px; }
+    .row { margin: 6px 0; }
+  </style>
+  <script src="vendor/socket.io.min.js"></script>
+  <script type="module" src="../dist/sidepanel.js"></script>
+</head>
+<body>
+  <div class="row">
+    <button id="connect">🔌 Connect</button>
+    <span id="status">Disconnected</span>
+  </div>
+  <div class="row">
+    <button id="create">Create Room</button>
+    <input id="roomId" placeholder="Room ID" />
+    <button id="join">Join</button>
+  </div>
+  <div class="row">
+    <div id="chat"></div>
+    <input id="nick" placeholder="Nick" />
+    <input id="msg" placeholder="Message" />
+    <button id="send">Send</button>
+  </div>
+
+  <!-- socket.io client (서버에서 받는 대신, 확장에 동봉한 파일을 써도 됨) -->
+  <script src="../public/vendor/socket.io.min.js"></script>
+  <script type="module" src="../dist/sidepanel.js"></script>
+</body>
+</html>
